@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d2430">
+<title>Mom's laptop</title>
+<link rel="icon" href="img/nap-s.webp">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-wall="nap">
+<div id="wall" aria-hidden="true"></div>
+
+<header id="bar">
+  <nav aria-label="Desktops">
+    <button data-go="0" aria-label="Desktop 1, hello">1</button>
+    <button data-go="1" aria-label="Desktop 2, work">2</button>
+    <button data-go="2" aria-label="Desktop 3, home">3</button>
+    <button data-go="3" aria-label="Desktop 4, good and bad">4</button>
+    <button data-go="4" aria-label="Desktop 5, the deal">5</button>
+  </nav>
+  <button id="island" aria-label="Clock"><span id="clock"></span><span id="song">Silent Night</span></button>
+  <span id="where">Mom's laptop</span>
+</header>
+
+<main id="desks">
+
+  <section class="desk hello" aria-label="Hello">
+    <article class="win letter">
+      <h1>Mom, can I put Linux on your laptop?</h1>
+      <p>I made you a small one to try first. The windows, the music and the word list all work, so press anything you want.</p>
+      <p class="sign">Taeyang</p>
+      <button class="btn" data-next>Try it</button>
+    </article>
+  </section>
+
+  <section class="desk" id="work" aria-label="Work">
+    <article class="win" id="call">
+      <h2>Practice call</h2>
+      <div class="callbody">
+        <p class="who">The doctor says</p>
+        <p id="line" lang="en"></p>
+        <p id="lineko" lang="ko"></p>
+        <div class="acts">
+          <button class="btn" id="showko">Show Korean</button>
+          <button class="btn plain" id="nextline">Next line</button>
+        </div>
+      </div>
+    </article>
+    <article class="win" id="words" hidden>
+      <h2>Medical words</h2>
+      <input id="q" type="search" placeholder="Search English or Korean" aria-label="Search medical words" autocomplete="off" spellcheck="false">
+      <ul id="list" tabindex="0" aria-label="Words"></ul>
+    </article>
+    <article class="win" id="notes" hidden>
+      <h2>Notes</h2>
+      <textarea id="pad" aria-label="Notes" placeholder="Type here. It stays on this device."></textarea>
+    </article>
+  </section>
+
+  <section class="desk" aria-label="Home">
+    <article class="win" id="walls">
+      <h2>Wallpaper</h2>
+      <div class="thumbs">
+        <button data-wall="nap"><img src="img/nap-s.webp" alt="">Nap</button>
+        <button data-wall="stretch"><img src="img/stretch-s.webp" alt="">Stretch</button>
+        <button data-wall="zoom"><img src="img/zoom-s.webp" alt="">Hunting</button>
+        <button data-wall="airfryer"><img src="img/airfryer-s.webp" alt="">Waiting for dinner</button>
+      </div>
+    </article>
+    <article class="win" id="hum">
+      <h2>hum</h2>
+      <div class="player">
+        <p class="track">Silent Night</p>
+        <p class="by">Piano</p>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the song">
+        <div class="acts"><button class="btn" id="play">Play</button><span id="time">0:00</span></div>
+        <p class="small">hum is the music player I made. No ads, and it doesn't cost anything.</p>
+      </div>
+      <audio id="music" src="audio/silent-night.m4a" preload="none"></audio>
+    </article>
+  </section>
+
+  <section class="desk" aria-label="Good and bad">
+    <article class="win">
+      <h2>Better</h2>
+      <dl>
+        <dt>It won't restart during a call</dt><dd>Updates only happen when you start them.</dd>
+        <dt>No ads</dt><dd>Not in the menu, not on the lock screen.</dd>
+        <dt>It's free</dt><dd>Nothing to buy or renew.</dd>
+        <dt>Tech support lives with you</dt><dd>And works for snacks.</dd>
+      </dl>
+    </article>
+    <article class="win">
+      <h2>Worse</h2>
+      <dl>
+        <dt>KakaoTalk</dt><dd>There's no Linux version. The Windows one can run, but it can break. Your phone still works like always.</dd>
+        <dt>Bank and tax sites</dt><dd>Some want security programs made for Windows. Use your phone, or your old system.</dd>
+        <dt>HWP files</dt><dd>Fine for reading with an add-on. Not great for editing.</dd>
+      </dl>
+    </article>
+    <article class="win">
+      <h2>About the same</h2>
+      <dl>
+        <dt>Chrome, Gmail, Google Docs, YouTube, Spotify</dt><dd>Same as now.</dd>
+        <dt>Word and Excel files</dt><dd>They open in LibreOffice. The layout can move a little.</dd>
+        <dt>Zoom</dt><dd>It has a Linux app. We test it with your headset before any real call.</dd>
+      </dl>
+    </article>
+  </section>
+
+  <section class="desk" id="deal" aria-label="The deal">
+    <article class="win paper">
+      <h2>The deal</h2>
+      <div class="terms">
+        <p class="big">Mom tries Linux for two weeks.</p>
+        <p>Taeyang backs up the files first, sets everything up, and fixes whatever breaks.</p>
+        <p>The old system stays on the laptop. If Mom doesn't like Linux, Taeyang puts everything back and stops asking.</p>
+        <div class="signbox">
+          <canvas id="sig" aria-label="Sign here with your finger or mouse"></canvas>
+          <span id="sighint">Sign here, Mom</span>
+        </div>
+        <div class="acts">
+          <button class="btn" id="save" disabled>Save signed deal</button>
+          <button class="btn plain" id="clear">Clear</button>
+          <button class="btn plain" id="notyet">Not yet</button>
+        </div>
+        <p id="said" role="status"></p>
+      </div>
+    </article>
+    <article class="win photo">
+      <h2>Witness</h2>
+      <img src="img/stare.webp" alt="Kitty Kins sitting on the counter, looking at you">
+    </article>
+  </section>
+</main>
+
+<footer id="guide">
+  <p id="tip" aria-live="polite"></p>
+  <button class="btn" id="step"></button>
+</footer>
+
+<script src="terms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
